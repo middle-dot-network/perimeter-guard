@@ -1,36 +1,43 @@
-# middle.network Perimeter Guard
+<p align="left">
+  <a href="https://middle.network/developers/github/">
+    <img src="./assets/logo-512.png" alt="middle.network logo" width="64" height="64">
+  </a>
+</p>
 
-Official zero-YAML native GitHub App published by **middle.network** (`middle-dot-network`) for outside-in **Cyber Security**, **Resilience**, and **Availability** verification on Pull Requests and Deployments.
+# middle.network Perimeter Guard (GitHub App)
 
-- **Install GitHub App:** https://github.com/apps/middle-network-perimeter-guard
-- **Official Documentation:** https://middle.network/developers/github/
-- **API & Health Check Suite:** https://middle.network/developers/
+[![GitHub App](https://img.shields.io/badge/GitHub%20App-middle--network--perimeter--guard-222934?logo=github)](https://github.com/apps/middle-network-perimeter-guard)
+[![Docs](https://img.shields.io/badge/Docs-middle.network%2Fdevelopers%2Fgithub-222934)](https://middle.network/developers/github/)
+[![Zero YAML](https://img.shields.io/badge/Setup-Zero%20YAML%20%7C%20Zero%20Code%20Stored-059669)](https://middle.network/developers/github/#permissions)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
----
+Official zero-YAML native **GitHub App** for **[middle.network](https://middle.network/)** - giving DevSecOps, SRE, and engineering teams automated outside-in **Cyber Security, Resilience, and Availability verification on Pull Requests and Deployments** covering **domain age & expiry (typosquatting & drop-catch prevention), dangling CNAME subdomain takeovers, DNSBL & 100+ DNS threat blocklists, BIND/DNS zone linting, authoritative DNS & DNSSEC health, SPF/DMARC email auth drift, `robots.txt` crawlability guards, global reachability, 6-continent regional WAF geo-blocking, redirect chains, TLS certificate expiry, CSP/HSTS security headers, and 18-family hostile payload checks**.
 
-## Why Perimeter Guard?
+- **Install GitHub App (1-Click):** [github.com/apps/middle-network-perimeter-guard](https://github.com/apps/middle-network-perimeter-guard)
+- **Documentation:** [middle.network/developers/github/](https://middle.network/developers/github/)
+- **Live Webhook Status:** [api.middle.network/api/integrations/github/status](https://api.middle.network/api/integrations/github/status)
+- **Hosted MCP Server:** [middle-dot-network/mcp](https://github.com/middle-dot-network/mcp) ([Docs](https://middle.network/developers/mcp/))
+- **Agent Plugin & 11 Skills:** [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin)
+- **Verified n8n Community Node:** [`n8n-nodes-middle-network`](https://github.com/middle-dot-network/n8n-nodes-middle-network) ([Docs](https://middle.network/developers/n8n/))
 
-Internal code scanners (SAST, SCA, CSPM) check your code and declared cloud templates, but real breaches and outages regularly happen at the **public internet boundary**: typosquatted webhook domains, dangling cloud CNAMEs after teardowns, missing trailing dots in BIND zones, expiring domains, dropped CSP/HSTS headers, and continent-specific WAF geo-blocks.
+No GitHub Actions workflow YAML, CI secrets, or self-hosted probe infrastructure required. Install once across your organization to publish native **GitHub Check Runs** and **inline line-level PR annotations** with Plain-English impact summaries and copy-ready technical fixes.
 
-**Perimeter Guard** catches those regressions automatically with:
-- **Zero workflow YAML** across repositories
-- **Zero CI secrets or runner minutes**
-- **Zero stored source code** (only public hostnames and relevant config diffs are inspected in memory)
-- **Silent green Check Runs** (inline PR annotations only when a real warning or failure is found)
+## Safety & Design
 
----
+- **Zero stored source code:** On pull requests, Perimeter Guard reads only added diff lines from relevant infrastructure, DNS, web, and config files (`*.tf`, `*.bicep`, `*.zone`, `.env*`, `nginx*.conf`, `Caddyfile`, `vercel.json`, `netlify.toml`, `robots.txt`, YAML/JSON) in memory, extracts public hostnames (stripping `localhost`, private IPs, lockfiles, and template placeholders), and discards the diff immediately.
+- **Silent green, loud red:** Passing pull requests receive a clean green Check Run with zero comment spam. Inline line-level annotations appear only when a real security, resilience, or availability issue is caught.
+- **Plain-English + structured output:** Every finding pairs a concise plain-English explanation for reviewers with exact technical evidence and remediation steps.
+- **Global outside-in perspective:** Post-deploy checks run from worldwide vantage points outside your cloud VPC and corporate NAT so regional WAF blocks, stale DNS caches, and stripped edge headers never slip through.
 
 ## What It Checks
 
 ### 1. Pull Request Diff Screening (`pull_request`)
 
-Inspects added lines in relevant infrastructure, DNS, web, and config files (`*.tf`, `*.bicep`, `*.zone`, `.env*`, `nginx*.conf`, `Caddyfile`, `vercel.json`, `netlify.toml`, `robots.txt`, YAML/JSON manifests):
-
 | Check | Pillar | What It Catches |
 | :--- | :--- | :--- |
 | **Domain Age** | Cyber Security | Newly registered domains (`< 30d` default) indicating typosquats, lookalike SaaS domains, or unvetted vendors. |
 | **Domain Expiry** | Resilience & Availability | Hardcoded domains expiring within 30 days (production outage and drop-catch hijack risk). |
-| **Subdomain Takeovers** | Cyber Security | Claimable dangling cloud CNAMEs left behind after teardowns. |
+| **Subdomain Takeovers** | Cyber Security | Claimable dangling cloud CNAMEs left behind after resource teardowns. |
 | **DNSBL & 100+ Threat Lists** | Cyber Security | Newly added public hostnames listed on active malware, phishing, or spam blocklists. |
 | **BIND / DNS Zone Linting** | DNS Resilience | Missing trailing dots, apex CNAME collisions, and invalid TTLs before cutover. |
 | **Authoritative DNS & DNSSEC** | Availability | Single-nameserver SPOFs, SOA serial drift, and broken DNSSEC chains (`SERVFAIL` hazard). |
@@ -39,7 +46,7 @@ Inspects added lines in relevant infrastructure, DNS, web, and config files (`*.
 
 ### 2. Post-Deploy Outside-In Verification (`deployment_status`)
 
-Automatically triggers whenever Vercel, Netlify, GitHub Pages, Cloudflare Pages, or GitHub Actions marks a deployment `success` with an `environment_url`:
+Triggers automatically whenever Vercel, Netlify, GitHub Pages, Cloudflare Pages, or GitHub Actions marks a deployment `success` with an `environment_url`:
 
 | Check | Pillar | What It Catches |
 | :--- | :--- | :--- |
@@ -51,15 +58,11 @@ Automatically triggers whenever Vercel, Netlify, GitHub Pages, Cloudflare Pages,
 | **Hostile Payload Scan** | Cyber Security | Scans 18 families of hostile headers, hidden IP iframes, and page injections safely. |
 | **DNS Health & DNSSEC** | Resilience | Confirms live authoritative DNS and DNSSEC integrity on the deployed domain. |
 
----
-
 ## Optional Configuration (`.middle-network.yml`)
 
-Zero configuration is required. To customize thresholds, domain allowlists, or check toggles in any repository, copy [`.middle-network.example.yml`](./.middle-network.example.yml) to `.middle-network.yml` at the repository root.
+Zero configuration is required. To customize domain allowlists, thresholds, or individual check toggles in any repository, copy [`.middle-network.example.yml`](./.middle-network.example.yml) to `.middle-network.yml` at your repository root.
 
----
-
-## Least-Privilege Permissions & Privacy
+## Least-Privilege Permissions
 
 | Permission | Access | Purpose |
 | :--- | :--- | :--- |
@@ -69,18 +72,7 @@ Zero configuration is required. To customize thresholds, domain allowlists, or c
 | `statuses` | Read & write | Publish optional commit status indicators alongside Check Runs. |
 | `contents` | Read-only | Read optional `.middle-network.yml`, BIND `.zone` files, and `robots.txt`. |
 
-- **No write access to source code or branches** is ever requested.
-- Private IPs, `localhost`, `.local`, `.internal`, template placeholders (`${HOST}`), and lockfiles are ignored automatically.
-- All webhooks are verified with timing-safe `HMAC-SHA256` (`X-Hub-Signature-256`) and deduplicated by delivery ID.
-
----
-
-## Official `middle-dot-network` Ecosystem
-
-- **GitHub App:** [middle-dot-network/perimeter-guard](https://github.com/middle-dot-network/perimeter-guard) ([Docs](https://middle.network/developers/github/))
-- **Hosted MCP Server:** [middle-dot-network/mcp](https://github.com/middle-dot-network/mcp) ([Docs](https://middle.network/developers/mcp/))
-- **Agent Plugin & Skills:** [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin)
-- **Verified n8n Community Node:** [middle-dot-network/n8n-nodes-middle-network](https://github.com/middle-dot-network/n8n-nodes-middle-network) ([Docs](https://middle.network/developers/n8n/))
+No write access to source code or branches is ever requested. All webhooks are verified with timing-safe `HMAC-SHA256` (`X-Hub-Signature-256`) and deduplicated by delivery ID.
 
 ## License
 
