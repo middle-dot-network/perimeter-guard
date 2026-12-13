@@ -15,6 +15,7 @@ maxDomainsPerPr: 12
 minDomainAgeDays: 30
 minDomainExpiryDays: 30
 minTlsDaysRemaining: 14
+ignoreSpecHosts: true # skip boilerplate spec/schema/badge hosts (json-schema.org, w3.org, shields.io, github.com)
 
 deployUrls:
   - https://app.example.com/
@@ -29,6 +30,10 @@ ignoreDomains:
 
 prChecks:
   domainAge: true
+  domainAvailable: true
+  punycodeGuard: true
+  publicIpGuard: true
+  edgeHeadersGuard: true
   tls: true
   securityHeaders: true
   blacklist: true
@@ -40,6 +45,7 @@ prChecks:
   asn: true
   zoneFormat: true
   robotsGuard: true
+  securityTxt: true
   # Enabled automatically under preset: deep
   redirects: false
   hostileCheck: false
@@ -53,5 +59,7 @@ deployChecks:
   tls: true
   securityHeaders: true
   hostileCheck: true
+  crawlerFiles: true
+  protocols: true
   dnsHealth: true
   dnssec: true

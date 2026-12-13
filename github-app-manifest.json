@@ -18,6 +18,7 @@
   "default_events": [
     "pull_request",
     "deployment_status",
-    "check_suite"
+    "check_suite",
+    "check_run"
   ]
 }
