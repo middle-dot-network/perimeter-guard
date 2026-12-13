@@ -23,6 +23,14 @@ Official zero-YAML native **GitHub App** for **[middle.network](https://middle.n
 
 No GitHub Actions workflow YAML, CI secrets, or self-hosted probe infrastructure required. Install once across your organization to publish native **GitHub Check Runs**, **1-click "Run Deep Scan"** actions, and **inline line-level PR annotations** with Plain-English impact summaries and copy-ready technical fixes.
 
+## Product Screenshots
+
+| Pull Request Guard & Per-Element Accordions | Post-Deploy 10-Check Outside-In Matrix |
+| :---: | :---: |
+| ![Pull Request Cyber & Resilience Guard](./assets/screenshot-1-pr-annotations.png) | ![Post-Deploy Outside-In Verification](./assets/screenshot-2-post-deploy-matrix.png) |
+
+![Zero-YAML Presets, Silent Green & Free Quotas](./assets/screenshot-3-zero-yaml-config.png)
+
 ## Safety & Design
 
 - **Zero stored source code:** On pull requests, Perimeter Guard reads only added diff lines from relevant infrastructure, DNS, web, and config files (`*.tf`, `*.bicep`, `*.zone`, `.env*`, `nginx*.conf`, `Caddyfile`, `staticwebapp.config.json`, `vercel.json`, `netlify.toml`, `_headers`, `robots.txt`, `.well-known/security.txt`, YAML/JSON) in memory, extracts public hostnames and public IPs (explicitly excluding `localhost`, RFC 1918/private/documentation IP ranges, boilerplate spec/badge hosts, lockfiles, and template placeholders), and discards the diff immediately.
