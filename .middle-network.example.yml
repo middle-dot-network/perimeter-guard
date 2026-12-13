@@ -1,0 +1,43 @@
+# Optional .middle-network.yml at your repository root.
+# When omitted, middle.network Perimeter Guard runs with safe defaults (failOn: [fail], silent on pass).
+
+failOn:
+  - fail
+
+commentOnFailure: false
+maxDomainsPerPr: 12
+minDomainAgeDays: 30
+minDomainExpiryDays: 30
+minTlsDaysRemaining: 14
+
+deployUrls:
+  - https://app.example.com/
+
+ignorePaths:
+  - tests/*
+  - docs/*
+
+ignoreDomains:
+  - "*.trusted-cdn.example"
+  - example.com
+
+prChecks:
+  domainAge: true
+  blacklist: true
+  dnsBlocklists: true
+  subdomains: true
+  dnsHealth: true
+  dnssec: true
+  zoneFormat: true
+  robotsGuard: true
+  emailAuth: true
+
+deployChecks:
+  availability: true
+  geoblock: true
+  redirects: true
+  tls: true
+  securityHeaders: true
+  hostileCheck: true
+  dnsHealth: true
+  dnssec: true

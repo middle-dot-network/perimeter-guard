@@ -1,0 +1,23 @@
+{
+  "name": "middle.network Perimeter Guard",
+  "url": "https://middle.network/developers/github/",
+  "hook_attributes": {
+    "url": "https://api.middle.network/api/integrations/github/webhook",
+    "active": true
+  },
+  "redirect_url": "https://middle.network/account/api-keys/",
+  "setup_url": "https://middle.network/account/api-keys/",
+  "public": true,
+  "default_permissions": {
+    "checks": "write",
+    "pull_requests": "read",
+    "deployments": "read",
+    "statuses": "write",
+    "contents": "read"
+  },
+  "default_events": [
+    "pull_request",
+    "deployment_status",
+    "check_suite"
+  ]
+}
