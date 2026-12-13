@@ -37,11 +37,15 @@ No GitHub Actions workflow YAML, CI secrets, or self-hosted probe infrastructure
 | :--- | :--- | :--- |
 | **Domain Age** | Cyber Security | Newly registered domains (`< 30d` default) indicating typosquats, lookalike SaaS domains, or unvetted vendors. |
 | **Domain Expiry** | Resilience & Availability | Hardcoded domains expiring within 30 days (production outage and drop-catch hijack risk). |
+| **TLS Certificate & Expiry** | Resilience & Cyber | Verifies HTTPS certificate trust chain, TLS version, and warns before short-lived certificates expire. |
+| **Security Headers (CSP / HSTS)** | Cyber Security | Grades browser security headers (HSTS, Content-Security-Policy, Frame/Referrer protections). |
 | **Subdomain Takeovers** | Cyber Security | Claimable dangling cloud CNAMEs left behind after resource teardowns. |
-| **DNSBL & 100+ Threat Lists** | Cyber Security | Newly added public hostnames listed on active malware, phishing, or spam blocklists. |
-| **BIND / DNS Zone Linting** | DNS Resilience | Missing trailing dots, apex CNAME collisions, and invalid TTLs before cutover. |
+| **MX & IP Spam Blacklists** | Cyber & Deliverability | Checks domain mail servers and IPs against active spam DNSBLs. |
+| **100+ DNS Threat Lists** | Cyber Security | Newly added public hostnames listed on active malware, phishing, or threat blocklists. |
 | **Authoritative DNS & DNSSEC** | Availability | Single-nameserver SPOFs, SOA serial drift, and broken DNSSEC chains (`SERVFAIL` hazard). |
-| **SPF & DMARC Drift** | Email Resilience | Mail-config changes pushing SPF past RFC 7208's 10-lookup ceiling or weakening DMARC. |
+| **MX, SPF & DMARC Auth** | Email Resilience | Verifies MX routing, guards SPF against RFC 7208's 10-lookup limit, and checks DMARC enforcement. |
+| **BGP Origin ASN & RPKI** | Network Security | Validates origin ASN ownership and RPKI ROA route integrity to flag RPKI-invalid routes. |
+| **BIND / DNS Zone Linting** | DNS Resilience | Missing trailing dots, apex CNAME collisions, and invalid TTLs before cutover. |
 | **`robots.txt` Crawl Guard** | Availability & SEO | Accidental blanket `Disallow: /` or `Disallow: /*?` rules blocking cache-busted assets and favicons. |
 
 ### 2. Post-Deploy Outside-In Verification (`deployment_status`)
@@ -60,7 +64,11 @@ Triggers automatically whenever Vercel, Netlify, GitHub Pages, Cloudflare Pages,
 
 ## Optional Configuration (`.middle-network.yml`)
 
-Zero configuration is required. To customize domain allowlists, thresholds, or individual check toggles in any repository, copy [`.middle-network.example.yml`](./.middle-network.example.yml) to `.middle-network.yml` at your repository root.
+Zero configuration is required (defaults to `preset: standard`). To choose a depth preset (`fast`, `standard`, or `deep`), customize domain allowlists, tune thresholds, or toggle any individual check in a repository, copy [`.middle-network.example.yml`](./.middle-network.example.yml) to `.middle-network.yml` at your repository root:
+
+- `preset: fast` - passive DNS, domain age/expiry, takeover, and threat-list checks only
+- `preset: standard` *(default)* - full domain health posture (`fast` + TLS certificate, Security Headers, MX/SPF/DMARC, and BGP Origin ASN & RPKI)
+- `preset: deep` - complete outside-in sweep (`standard` + Redirect Chain, Hostile Payload Scan, MTA-STS, and Post-Quantum TLS readiness)
 
 ## Least-Privilege Permissions
 

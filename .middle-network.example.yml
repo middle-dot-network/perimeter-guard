@@ -1,5 +1,11 @@
 # Optional .middle-network.yml at your repository root.
-# When omitted, middle.network Perimeter Guard runs with safe defaults (failOn: [fail], silent on pass).
+# When omitted, middle.network Perimeter Guard runs with `preset: standard` (failOn: [fail], silent on pass).
+# Presets:
+#   fast     - passive DNS & reputation checks only
+#   standard - default: full domain health (+ TLS, Security Headers, MX/SPF/DMARC, BGP Origin ASN & RPKI)
+#   deep     - full outside-in posture (+ Redirects, Hostile Payload Scan, MTA-STS, Post-Quantum TLS)
+
+preset: standard
 
 failOn:
   - fail
@@ -23,14 +29,22 @@ ignoreDomains:
 
 prChecks:
   domainAge: true
+  tls: true
+  securityHeaders: true
   blacklist: true
   dnsBlocklists: true
   subdomains: true
   dnsHealth: true
   dnssec: true
+  emailAuth: true
+  asn: true
   zoneFormat: true
   robotsGuard: true
-  emailAuth: true
+  # Enabled automatically under preset: deep
+  redirects: false
+  hostileCheck: false
+  mtaSts: false
+  pqcReadiness: false
 
 deployChecks:
   availability: true
